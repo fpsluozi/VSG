@@ -1,0 +1,12 @@
+# Internal notes: keep out of the public repo
+CLAUDE.md
+.claude/
+# Never publish benchmark files from this repo
+*.jsonl
+*.csv
+*.tsv
+*.parquet
+.DS_Store
+# Camera-ready paper: local reference only
+/paper.pdf
+/paper.pdf.pdf

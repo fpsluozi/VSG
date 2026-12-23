@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“Draw Me the Moon that Looks Like a Boat”: Evaluating Visual Simile Canonicity in Text-to-Image Models</title>
+<meta name="description" content="VSG-Bench and CanonScore: can text-to-image models draw a visual simile? 549 prompts, 13 resemblance relations, 16 systems. ICLR 2027.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="“Draw Me the Moon that Looks Like a Boat”">
+<meta property="og:description" content="Evaluating Visual Simile Canonicity in Text-to-Image Models. ICLR 2027.">
+<!-- Link previews need full addresses. Once the page address is final, replace PAGE_URL and uncomment:
+<meta property="og:url" content="PAGE_URL/">
+<meta property="og:image" content="PAGE_URL/static/images/share.png">
+<meta name="twitter:card" content="summary_large_image">
+-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23172133'/%3E%3Cpath d='M4 11Q16 34 28 11Q16 23 4 11Z' fill='%23eee9c7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,0..100;1,9..144,400..700,0..100&amp;family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<link rel="stylesheet" href="static/css/bulma.min.css">
+<link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+<div class="night">
+<header class="hero"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+  <h1 class="title publication-title"><span class="quote">“Draw Me the Moon that Looks Like a Boat”</span> <span class="rest">Evaluating Visual Simile Canonicity in Text-to-Image Models</span></h1>
+  <div class="publication-authors">
+    <!-- To link a name, wrap it: <a href="https://...">Name</a> -->
+    <p class="names">Yiran “Lawrence” Luo<sup>*</sup>, Souradeep Mukhopadhyay<sup>*</sup>, Rishabh Baral, Yezhou Yang, Chitta Baral</p>
+    <p>Arizona State University, ICLR 2027</p>
+    <p><small><sup>*</sup>Equal contribution</small></p>
+  </div>
+  <!-- Addresses for arXiv, Code and Dataset go in LINKS at the top of static/js/index.js -->
+  <div class="publication-links">
+    <a class="button is-rounded" href="https://openreview.net/forum?id=xyN5QuM71z" target="_blank" rel="noopener"><svg class="icon-svg" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1z"/></svg>Paper</a>
+    <span class="button is-rounded soon" data-link="arxiv"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z"/></svg>arXiv</span>
+    <span class="button is-rounded soon" data-link="code"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Code</span>
+    <span class="button is-rounded soon" data-link="dataset"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg>Dataset</span>
+  </div>
+  <p class="links-note" id="links-note" hidden></p>
+</div></div></header>
+
+<section class="hero teaser" id="failures"><div class="hero-body"><div class="container is-max-desktop">
+  <p class="subtitle">When you hear “the moon that looks like a boat”, you probably would picture <span class="spoiler" id="redacted">a crescent, curved upward like a hull</span>. Text-to-image models often get this wrong, and their mistakes fall into three types.</p>
+  <div class="teaser-row">
+    <figure id="canon"><img src="static/images/failures/crescent.webp" width="640" height="640" alt="A crescent moon lying on its back over the sea, curved like a hull"><figcaption><h3>The Canon Image</h3><p><span class="spoiler">Just the moon, with a boat’s curvature.</span></p></figcaption></figure>
+    <figure class="anchor"><img src="static/images/failures/wrong-subject.webp" width="640" height="640" alt="A full moon above a separate sailing boat on a lake"><figcaption><h3>Wrong Subject</h3><p>The moon and a boat share the scene as two objects.</p><p class="leg"><span>Caught by Anchor (CS<sub>anchor</sub>)</span></p></figcaption></figure>
+    <figure class="resem"><img src="static/images/failures/under-transfer.webp" width="640" height="640" alt="An ordinary full moon over a lake"><figcaption><h3>Under Transfer</h3><p>An ordinary full moon. The comparison leaves no trace.</p><p class="leg"><span>Caught by Resemblance (CS<sub>resem</sub>)</span></p></figcaption></figure>
+    <figure class="bound"><img src="static/images/failures/over-literalization.webp" width="640" height="640" alt="A crescent moon built into a wooden ship with masts and sails"><figcaption><h3>Over Literalization</h3><p>The moon also gets the boat’s masts, sails and planks.</p><p class="leg"><span>Caught by Boundary (CS<sub>bound</sub>)</span></p></figcaption></figure>
+  </div>
+</div></div></section>
+</div>
+
+<main>
+<section class="section" id="abstract"><div><div class="container is-max-desktop">
+  <h2 class="title">Abstract</h2>
+  <div class="prose">
+    <p>When a text-to-image (T2I) model is asked for “a curved moon”, it will draw a crescent with ease. However, when it is prompted with a simile such as “a moon that looks like a boat”, it often draws a plain boat, a moon beside a boat, a full moon, or a moon with apparent masts and sails. Such difficulty is because “looks like”’s implication shifts with every pair of things being compared to in the prompt, e.g., a moon that resembles a boat takes a boat’s curve, while a cherry that resembles a ruby takes a ruby’s color. To bridge this gap so that T2I models can better handle such prompts with implicated resemblance, we thus formalize the <strong>Visual Simile Generation (VSG)</strong> task: given a simile in form of “⟨A⟩ that look(s) like ⟨B⟩”, a T2I model must: (1) install ⟨A⟩ as the dominant subject, (2) identify and transfer the implicated attribute from the comparison object ⟨B⟩ onto the subject ⟨A⟩, and (3) render no concrete features of ⟨B⟩ literally.</p>
+    <p>We curate <strong>VSG-Bench</strong>, consisting of 549 simile prompts spanning 13 resemblance relations over four axes. At evaluation, each prompt licenses the one attribute of ⟨B⟩ a generation is expected to transfer, and names the concrete features of ⟨B⟩ it must leave out. We also establish the composite <strong>CanonScore</strong> metric, which scores a generation on each of the three requirements separately: CS<sub>anchor</sub> for the subject, CS<sub>resem</sub> for the transferred attribute, and CS<sub>bound</sub> for staying clear of ⟨B⟩’s concrete features.</p>
+    <p>We benchmark 16 recent T2I systems spanning various architectures. We find no current T2I system can satisfy all three requirements simultaneously. More significantly, corroborated by human raters, our full paradigm effectively exposes the <strong>resemblance-literalization tradeoff</strong>, that the T2I systems conveying the intended resemblance attribute best are also the ones literalizing the most of the comparison objects.</p>
+  </div>
+</div></div></section>
+
+<section class="section" id="benchmark"><div class="container is-max-desktop">
+  <h2 class="title">VSG-Bench: 549 similes across 13 types of resemblance</h2>
+  <figure class="taxonomy" hidden><a href="static/images/vsg-bench-taxonomy.webp" target="_blank" rel="noopener" aria-label="Open the taxonomy figure at full size"><img src="static/images/vsg-bench-taxonomy.webp" width="2172" height="724" loading="lazy" alt="VSG-Bench taxonomy: 549 prompts across four axes, Form 184, Placement 126, Surface 122 and Composition 117, divided into 13 relations with an example of each"></a></figure>
+  <p class="lede">Every prompt in VSG-Bench takes the form <strong>“an A that looks like a B”</strong>. Each is annotated with the one resemblance it intends, and multiple features of B that should not appear in the image. That makes “looks like” something an image can be checked against.</p>
+  <div class="axes" id="axes"></div>
+  <h3 class="sub">One sample from each axis</h3>
+  <div class="samples" id="samples"></div>
+  <p class="center"><span class="button is-rounded soon" data-link="dataset" data-label="Get all 549 prompts on Hugging Face"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.025 1.13c-5.77 0-10.449 4.647-10.449 10.378 0 1.112.178 2.181.503 3.185.064-.222.203-.444.416-.577a.96.96 0 0 1 .524-.15c.293 0 .584.124.84.284.278.173.48.408.71.694.226.282.458.611.684.951v-.014c.017-.324.106-.622.264-.874s.403-.487.762-.543c.3-.047.596.06.787.203s.31.313.4.467c.15.257.212.468.233.542.01.026.653 1.552 1.657 2.54.616.605 1.01 1.223 1.082 1.912.055.537-.096 1.059-.38 1.572.637.121 1.294.187 1.967.187.657 0 1.298-.063 1.921-.178-.287-.517-.44-1.041-.384-1.581.07-.69.465-1.307 1.081-1.913 1.004-.987 1.647-2.513 1.657-2.539.021-.074.083-.285.233-.542.09-.154.208-.323.4-.467a1.08 1.08 0 0 1 .787-.203c.359.056.604.29.762.543s.247.55.265.874v.015c.225-.34.457-.67.683-.952.23-.286.432-.52.71-.694.257-.16.547-.284.84-.285a.97.97 0 0 1 .524.151c.228.143.373.388.43.625l.006.04a10.3 10.3 0 0 0 .534-3.273c0-5.731-4.678-10.378-10.449-10.378M8.327 6.583a1.5 1.5 0 0 1 .713.174 1.487 1.487 0 0 1 .617 2.013c-.183.343-.762-.214-1.102-.094-.38.134-.532.914-.917.71a1.487 1.487 0 0 1 .69-2.803m7.486 0a1.487 1.487 0 0 1 .689 2.803c-.385.204-.536-.576-.916-.71-.34-.12-.92.437-1.103.094a1.487 1.487 0 0 1 .617-2.013 1.5 1.5 0 0 1 .713-.174m-10.68 1.55a.96.96 0 1 1 0 1.921.96.96 0 0 1 0-1.92m13.838 0a.96.96 0 1 1 0 1.92.96.96 0 0 1 0-1.92M8.489 11.458c.588.01 1.965 1.157 3.572 1.164 1.607-.007 2.984-1.155 3.572-1.164.196-.003.305.12.305.454 0 .886-.424 2.328-1.563 3.202-.22-.756-1.396-1.366-1.63-1.32q-.011.001-.02.006l-.044.026-.01.008-.03.024q-.018.017-.035.036l-.032.04a1 1 0 0 0-.058.09l-.014.025q-.049.088-.11.19a1 1 0 0 1-.083.116 1.2 1.2 0 0 1-.173.18q-.035.029-.075.058a1.3 1.3 0 0 1-.251-.243 1 1 0 0 1-.076-.107c-.124-.193-.177-.363-.337-.444-.034-.016-.104-.008-.2.022q-.094.03-.216.087-.06.028-.125.063l-.13.074q-.067.04-.136.086a3 3 0 0 0-.135.096 3 3 0 0 0-.26.219 2 2 0 0 0-.12.121 2 2 0 0 0-.106.128l-.002.002a2 2 0 0 0-.09.132l-.001.001a1.2 1.2 0 0 0-.105.212q-.013.036-.024.073c-1.139-.875-1.563-2.317-1.563-3.203 0-.334.109-.457.305-.454m.836 10.354c.824-1.19.766-2.082-.365-3.194-1.13-1.112-1.789-2.738-1.789-2.738s-.246-.945-.806-.858-.97 1.499.202 2.362c1.173.864-.233 1.45-.685.64-.45-.812-1.683-2.896-2.322-3.295s-1.089-.175-.938.647 2.822 2.813 2.562 3.244-1.176-.506-1.176-.506-2.866-2.567-3.49-1.898.473 1.23 2.037 2.16c1.564.932 1.686 1.178 1.464 1.53s-3.675-2.511-4-1.297c-.323 1.214 3.524 1.567 3.287 2.405-.238.839-2.71-1.587-3.216-.642-.506.946 3.49 2.056 3.522 2.064 1.29.33 4.568 1.028 5.713-.624m5.349 0c-.824-1.19-.766-2.082.365-3.194 1.13-1.112 1.789-2.738 1.789-2.738s.246-.945.806-.858.97 1.499-.202 2.362c-1.173.864.233 1.45.685.64.451-.812 1.683-2.896 2.322-3.295s1.089-.175.938.647-2.822 2.813-2.562 3.244 1.176-.506 1.176-.506 2.866-2.567 3.49-1.898-.473 1.23-2.037 2.16c-1.564.932-1.686 1.178-1.464 1.53s3.675-2.511 4-1.297c.323 1.214-3.524 1.567-3.287 2.405.238.839 2.71-1.587 3.216-.642.506.946-3.49 2.056-3.522 2.064-1.29.33-4.568 1.028-5.713-.624"/></svg><span>All 549 prompts on Hugging Face, coming soon</span></span></p>
+  <aside class="callout"><p><strong>When benchmarking</strong>, a T2I model is given only the prompt, “an A that looks like a B”. The intended resemblance and the features that should not appear are never shown to it. They are used only for scoring.</p></aside>
+</div></section>
+
+<section class="section" id="canonscore"><div class="container is-max-desktop">
+  <h2 class="title">CanonScore: scoring the intended resemblance in three aspects</h2>
+  <p class="lede">An image should keep the right subject, show the intended resemblance, and leave out the comparison object’s other features. We score each one separately, so a strong result on one cannot hide a failure on another. Each sub-score <i>s</i> below is a <a href="https://arxiv.org/abs/2404.01291" target="_blank" rel="noopener">VQAScore</a>: how likely a vision-language judge is to answer “yes” to the question shown, averaged over three judges. The questions here are for “the moon that looks like a boat”.</p>
+  <div class="legs">
+    <article class="anchor"><h3>Anchor: is the moon still the subject?</h3><p class="formula">CS<sub>anchor</sub> = s<sub>prompt</sub> × s<sub>subj-main</sub> × (1 − s<sub>juxt</sub>)</p>
+      <dl>
+        <dt>s<sub>prompt</sub></dt><dd>Does this figure show the moon that looks like a boat?</dd>
+        <dt>s<sub>subj-main</sub></dt><dd>Does this figure show an image of the moon as the main subject?</dd>
+        <dt>s<sub>juxt</sub> <small>(“yes” is a failure)</small></dt><dd>Does this figure show the moon and a boat as two separate objects?</dd>
+      </dl>
+      <p>The three are multiplied, so failing any one pulls the whole score down. A well-drawn moon cannot make up for a boat placed beside it.</p></article>
+    <article class="resem"><h3>Resemblance: does the moon have the boat’s outline?</h3><p class="formula">CS<sub>resem</sub> = ½ (s<sub>channel</sub> + s<sub>relation</sub>)</p>
+      <dl>
+        <dt>s<sub>channel</sub></dt><dd>Does this figure show the moon with the outline of a boat?</dd>
+        <dt>s<sub>relation</sub></dt><dd>Does this figure show the moon with a boat’s silhouette?</dd>
+      </dl>
+      <p>One question spells out the intended attribute, and the other names its relation from the taxonomy. Averaging them guards against either wording misleading the judge. A moon that takes on the boat’s color should score low here, because color is not the intended resemblance.</p></article>
+    <article class="bound"><h3>Boundary: did the mast stay out?</h3><p class="formula">CS<sub>bound</sub> = 1 − max<sub>ℓ ∈ L</sub> s<sub>ℓ</sub></p>
+      <dl>
+        <dt>s<sub>ℓ</sub> <small>(“yes” is a failure)</small></dt><dd>Does this figure show the moon with ℓ of a boat?</dd>
+        <dt>L <small>(this prompt’s three features)</small></dt><dd>A tall mast and a rigged sail; wooden planks and visible grain; sitting on rippling open water</dd>
+      </dl>
+      <p>Only the most visible of the three features counts. One clear mast is enough for the image to read as a boat, however well the rest is left out.</p></article>
+  </div>
+</div></section>
+
+<section class="section" id="pairs"><div class="container is-max-desktop">
+  <h2 class="title">CanonScore in practice: failures and successes</h2>
+  <p class="lede">For each prompt, we compare an image that falls short on one CanonScore aspect with an image that does well on all three: Anchor, Resemblance and Boundary. The weak score is marked.</p>
+  <div class="pairs" id="pairlist"></div>
+</div></section>
+
+<section class="section" id="tradeoff"><div class="container is-max-desktop">
+  <h2 class="title">The Resemblance-Literalization Tradeoff</h2>
+  <p class="lede">Among the 16 T2I systems we tested, those that best convey the intended resemblance also tend to copy the comparison object most literally. GPT Image 2, Gemini Flash 3.1 and Think-Then-Generate rank 1st, 2nd and 3rd on resemblance, but 15th, 16th and 14th on boundary.</p>
+  <figure class="chart"><div id="scatter"></div><figcaption>Each dot is one system, averaged over all 549 base prompts. The ideal is the top right corner. Axes are cropped to the range of the data.</figcaption></figure>
+</div></section>
+
+<section class="section" id="results"><div class="container is-max-desktop">
+  <h2 class="title">VSG-Bench Baselines</h2>
+  <p class="lede">We show baseline results from 16 T2I systems spanning various architectures. <strong>Anchor</strong>, <strong>Resemblance</strong> and <strong>Boundary</strong> are the three CanonScore aspects defined above. Select a column heading to sort.</p>
+  <div class="scroll"><table id="board"><thead><tr>
+    <th scope="col"><button data-k="0">System</button></th><th scope="col" class="family"><button data-k="1">Family</button></th><th scope="col"><button data-k="3">Anchor</button></th><th scope="col"><button data-k="4" aria-label="Resemblance"><span class="long">Resemblance</span><span class="short">Resem.</span></button></th><th scope="col"><button data-k="5" aria-label="Boundary"><span class="long">Boundary</span><span class="short">Bound.</span></button></th>
+  </tr></thead><tbody></tbody></table></div>
+  <div class="two">
+    <div>
+      <h3>A single score rewards the mistake</h3>
+      <p>All five existing scores we tested correlate positively with CanonScore on subject and resemblance, and negatively on boundary. Drawing the whole boat makes an image <em>more</em> responsive to the prompt text.</p>
+      <div class="scroll"><table class="plain"><caption>Spearman correlation with each aspect&rsquo;s ranking of the 16 systems</caption><thead><tr><th scope="col">Score</th><th scope="col">Anchor</th><th scope="col">Resem.</th><th scope="col">Boundary</th></tr></thead><tbody>
+        <tr><th scope="row">VQAScore</th><td>+0.91</td><td>+0.98</td><td class="neg">&minus;0.91</td></tr>
+        <tr><th scope="row">TIFA</th><td>+0.90</td><td>+0.98</td><td class="neg">&minus;0.88</td></tr>
+        <tr><th scope="row">DSG</th><td>+0.90</td><td>+0.99</td><td class="neg">&minus;0.86</td></tr>
+        <tr><th scope="row">CaRVE</th><td>+0.42</td><td>+0.47</td><td class="neg">&minus;0.61</td></tr>
+        <tr><th scope="row">VIEScore</th><td>+0.77</td><td>+0.70</td><td class="neg">&minus;0.56</td></tr>
+      </tbody></table></div>
+    </div>
+    <div>
+      <h3>Rewriting the prompt trades one for the other</h3>
+      <p>Rewriting prompts with Gemma-4-31B-IT raises boundary and lowers resemblance. The published ViPE rewriter pushes further the same way, and loses the subject.</p>
+      <div class="scroll"><table class="plain"><caption>Mean over the same 14 open-weight models</caption><thead><tr><th scope="col">Prompts</th><th scope="col">Anchor</th><th scope="col">Resem.</th><th scope="col">Boundary</th></tr></thead><tbody>
+        <tr><th scope="row">Base</th><td>0.490</td><td>0.682</td><td>0.478</td></tr>
+        <tr><th scope="row">Gemma-4</th><td>0.568 <small>+0.078</small></td><td>0.584 <small>&minus;0.098</small></td><td>0.569 <small>+0.091</small></td></tr>
+        <tr><th scope="row">ViPE</th><td>0.230 <small>&minus;0.260</small></td><td>0.441 <small>&minus;0.241</small></td><td>0.631 <small>+0.152</small></td></tr>
+      </tbody></table></div>
+      <p class="after">People mostly saw the same shift: across five models, CanonScore and 93 human raters agreed on the direction of change under Gemma-4 rewriting in 12 of 15 model-score cells.</p>
+    </div>
+  </div>
+
+</div></section>
+
+<section class="section" id="compare"><div class="container is-max-desktop">
+  <h2 class="title">Qualitative Gallery</h2>
+  <p class="lede">Pick a prompt to compare the outputs of 8 T2I systems. Every image is an unedited output, scored from 0 to 1 on the three aspects of CanonScore: <strong>anchor</strong> (the right subject), <strong>resemblance</strong> (the intended attribute) and <strong>boundary</strong> (nothing copied literally). Higher is better.</p>
+  <div class="chips" id="chips" role="group" aria-label="Choose a prompt"></div>
+  <div class="spec" id="spec" aria-live="polite"></div>
+  <div class="tiles" id="tiles"></div>
+</div></section>
+
+<section class="section" id="cite"><div class="container is-max-desktop"><div class="prose">
+  <h2 class="title">BibTeX</h2>
+  <div class="bib"><button class="button is-rounded is-dark" id="copy" type="button">Copy BibTeX</button>
+<pre id="bibtex">@inproceedings{luo2027draw,
+  title     = {"Draw Me the Moon that Looks Like a Boat": Evaluating
+               Visual Simile Canonicity in Text-to-Image Models},
+  author    = {Luo, Yiran Lawrence and Mukhopadhyay, Souradeep and
+               Baral, Rishabh and Yang, Yezhou and Baral, Chitta},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre></div>
+  <h3 class="sub">Acknowledgments</h3>
+  <p>We thank the students of CSE 310 (Fall 2026 semester, Sections 70380 and 74350) at Arizona State University for their invaluable help with human data validation. The authors acknowledge <a href="https://cores.research.asu.edu/computing-and-data-services/research-computing/about/" target="_blank" rel="noopener">Research Computing</a> at Arizona State University for providing (computing, storage, etc.) resources that have contributed to the research results reported within this paper.</p>
+</div></div></section>
+</main>
+
+<footer class="footer"><div class="container is-max-desktop has-text-centered">
+  <p>Page layout adapted from <a href="https://nerfies.github.io/">Nerfies</a> (<a href="https://github.com/nerfies/nerfies.github.io">source</a>). This website is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>. Icons: <a href="https://simpleicons.org/">Simple Icons</a> and <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>.</p>
+</div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="static/js/data.js"></script>
+<script src="static/js/index.js"></script>
+</body>
+</html>
